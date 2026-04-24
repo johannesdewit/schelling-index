@@ -1,0 +1,39 @@
+SW 7:
+  id: SW 7
+  author:
+    - family: Schelling
+      given: Friedrich Wilhelm Joseph
+  citation-key: SW 7
+  editor:
+    - family: Schelling
+      given: K. F. A.
+  issued:
+    - year: 1856
+    - year: 1861
+  number-of-volumes: '14'
+  publisher: J. G. Cotta
+  publisher-place: Stuttgart
+  title: Sämmtliche Werke
+  title-short: SW 7
+  type: book
+  volume: '7'
+WMF:
+  id: WMF
+  citation-key: WMF
+  container-author:
+    - family: Schelling
+      given: Friedrich Wilhelm Joseph
+  container-title: Sämmtliche Werke
+  editor:
+    - family: Schelling
+      given: K. F. A.
+  issued:
+    - year: 1856
+    - year: 1861
+  number-of-volumes: '14'
+  page: 331–416
+  publisher: J. G. Cotta
+  publisher-place: Stuttgart
+  title: Philosophische Untersuchungen über das Wesen der menschlichen Freiheit
+  type: chapter
+  volume: '7'
