@@ -1,0 +1,8 @@
+__pycache__
+venv/
+/index/works.html
+*.sqlite3
+build/
+*.egg-info
+staticfiles/
+*.mo

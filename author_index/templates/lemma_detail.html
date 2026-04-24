@@ -1,0 +1,98 @@
+{% extends '_site_base.html' %}
+{% load i18n %}
+
+{% block head_title %}{{ lemma.value }}{% endblock head_title %}
+
+{% block body %}
+
+<a href="{% url "home" %}" class="menu-button icon-bookmarks-simple"></a>
+
+<div class="lemma-detail">
+
+<h1 class="lemma-detail__title {{ lemma.icon }}">{{ lemma.display }}</h1>
+
+{% if lemma.type == "w" and lemma.author %}
+<div class="lemma-detail__author">
+  <a class="badge badge--secondary badge--large icon-user" href="{% url 'lemma-detail' lemma.author.slug %}">
+    {{ lemma.author.display }}
+  </a>
+</div>
+{% endif %}
+
+{% if lemma.perseus_content %}
+  {% include "components/_perseus_content.html" %}
+{% endif %}
+
+{% if lemma.description %}
+  {{ lemma.description | safe }}
+{% endif %}
+
+{% include 'components/ref_list/_group_by_work.html' with ref_list=lemma.pagereference_set.all %}
+
+{% for child in children %}
+<h2 id="{{ child.slug }}">{{ child.display }}</h2>
+  {% if child.perseus_content %}
+    {% include "components/_perseus_content.html" with lemma=child %}
+  {% endif %}
+
+  {% if child.description %}
+    {{ child.description | safe }}
+  {% endif %}
+  {% include 'components/ref_list/_group_by_work.html' with ref_list=child.pagereference_set.all %}
+{% endfor %}
+
+{% if works %}
+<h2 class="h3 icon-books">
+  {% blocktrans %}Werken van {{ author_short }}{% endblocktrans %}
+</h2>
+<ul class="work-list">
+  {% for work_lemma in works %}
+  <li>
+    <a href="{% url 'lemma-detail' work_lemma.slug %}">
+      {{ work_lemma.display }}
+    </a>
+  </li>
+  {% endfor %}
+</ul>
+{% endif %}
+
+{% if related %}
+<h2 class="h3 icon-link">{% translate "Gerelateerd" %}</h2>
+<div class="lemma-detail__related">
+  {% for lemma in related %}
+    <a class="badge badge--secondary" href="{% url "lemma-detail" lemma.slug %}">{{ lemma.display }}</a>
+  {% endfor %}
+</div>
+{% endif %}
+
+<div class="action-menu">
+  <a class="action-menu__item icon-export" href="{% url "lemma-md-export" lemma.slug %}" download>
+    {% translate "Exporteer als Markdown" %}
+  </a>
+  {% if lemma.type and lemma.urn and not lemma.perseus_content %}
+    <a class="action-menu__item icon-book-open" href="https://scaife.perseus.org/reader/{{ lemma.urn | safe }}" target="_blank">
+      <span>
+        {% if lemma.type == "w" %}
+          {% blocktranslate with lemma=lemma.display %}Lees de volledige tekst van {{ lemma }} op de <cite>Perseus Digital Library</cite>{% endblocktranslate %}
+        {% elif lemma.type == "p" %}
+          {% blocktranslate with lemma=lemma.display %}Lees werken van {{ lemma }} op de <cite>Perseus Digital Library</cite>{% endblocktranslate %}
+        {% endif %}
+      </span>
+    </a>
+  {% endif %}
+  {% if lemma.zeno %}
+    <a href="http://zeno.org/nid/{{ lemma.zeno }}" target="_blank" class="action-menu__item icon-book-open">
+      <span>
+        {% if lemma.type == 'p' %}
+          {% blocktrans %}Lees werken van {{ author_short }} op <cite>Zeno.org</cite>{% endblocktrans %}
+        {% else %}
+          {% blocktrans %}Lees de volledige tekst op <cite>Zeno.org</cite>{% endblocktrans %}
+        {% endif %}
+      </span>
+    </a>
+  {% endif %}
+</div>
+
+
+</div>
+{% endblock body %}

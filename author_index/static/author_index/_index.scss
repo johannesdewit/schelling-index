@@ -1,0 +1,13 @@
+$theme-color: #f72b07;
+
+@import "theme";
+
+@import "./mixins";
+@import "./action-menu";
+@import "./bibliography";
+@import "./group-by";
+@import "./intro";
+@import "./language";
+@import "./lemma";
+@import "./navigation";
+@import "./work";
