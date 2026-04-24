@@ -1,6 +1,6 @@
 from django.apps import AppConfig
 
 
-class authorIndexConfig(AppConfig):
+class schellingIndexConfig(AppConfig):
     default_auto_field = "django.db.models.BigAutoField"
-    name = "author_index"
+    name = "schelling_index"

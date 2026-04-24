@@ -1,9 +1,9 @@
 from setuptools import setup, find_packages
 
 setup(
-    name="author_index",
+    name="schelling_index",
     version="1.0",
-    description="author index",
+    description="schelling index",
     packages=find_packages(),
     include_package_data=True,
     entry_points={

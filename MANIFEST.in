@@ -1,4 +1,4 @@
-recursive-include author_index/templates *.html
-recursive-include author_index/static *
-include author_index/management/commands/*.py
+recursive-include schelling_index/templates *.html
+recursive-include schelling_index/static *
+include schelling_index/management/commands/*.py
 include index/*.yml

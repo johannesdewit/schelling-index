@@ -4,7 +4,7 @@ import yaml
 
 WORKING_DIR = Path("validation")
 INDEX_DIR = WORKING_DIR.parent / "index"
-INDEX_FILE = INDEX_DIR / "author-index.yml"
+INDEX_FILE = INDEX_DIR / "schelling-index.yml"
 SCHEMA_FILE = WORKING_DIR / "schema.yml"
 
 

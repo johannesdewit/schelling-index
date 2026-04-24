@@ -1,7 +1,7 @@
 import click
 
 from .index import *
-from author_index.constants import LemmaType, RefType, MetadataType
+from schelling_index.constants import LemmaType, RefType, MetadataType
 
 
 @click.command()

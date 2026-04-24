@@ -4,7 +4,7 @@ from django.views.generic.detail import DetailView
 from django.shortcuts import redirect
 from django.conf import settings
 
-from author_index.models import Lemma, PageReference, Work, get_alphabet
+from schelling_index.models import Lemma, PageReference, Work, get_alphabet
 
 
 def index_view(request):
@@ -114,7 +114,7 @@ class LemmaDetailView(DetailView):
         context["related"] = Lemma.objects.filter(related__in=[lemma, *children])
         if lemma.type == "p":
             context["works"] = lemma.works.all()
-            context["author_short"] = lemma.value.split(",")[0]
+            context["schelling_short"] = lemma.value.split(",")[0]
         return context
 
 

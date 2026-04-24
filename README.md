@@ -1,6 +1,6 @@
 # Index-template
 
-## Add lemmas to `index/author-index.yml`
+## Add lemmas to `index/schelling-index.yml`
 
 ```pycon
 >>> from index import add_ref
@@ -39,12 +39,12 @@ add-ref Grundriß ZW 79
 add-ref --lemma-type p 'Kierkegaard, Søren' 'GA 29/30' 226
 ```
 
-## Add relations to `index/author-index.yml`
+## Add relations to `index/schelling-index.yml`
 
 ```pycon
 >>> from index import add_rel
 >>> add_rel('φύσις', 'φύσει ὄντα', 'p')  # φύσις is parent of φύσει ὄντα
->>> add_rel('Aristoteles', 'De anima', 'a')  # Aristoteles is the author of De anima
+>>> add_rel('Aristoteles', 'De anima', 'a')  # Aristoteles is the schelling of De anima
 >>> add_rel('μορφή', 'ὕλη', 'r')  # μορφή is related to ὕλη
 ```
 
@@ -56,7 +56,7 @@ $ add-rel --help
 Usage: add-rel [OPTIONS] FIRST_LEMMA SECOND_LEMMA [p|a|r]
 ```
 
-## Add metadata to lemmata in `index/author-index.yml`
+## Add metadata to lemmata in `index/schelling-index.yml`
 
 A Python function to add URNs or GND id's to the lemma metadata. For now, we limit ourselves to the URNs used by [Perseus](https://scaife.perseus.org/) and [GND id's](https://gnd.network/Webs/gnd/EN/Home/home_node.html).
 
@@ -110,11 +110,11 @@ As can be seen from the regular expression, `end` and `suffix` are optional, and
 
 ## Work references
 
-The references to authors works are gathered in `index/works.yml` in CSL YAML format. Using a citeproc processor these can be converted to a styled bibliography using the command `format-refs`. The output is stored in `index/works.html`
+The references to schellings works are gathered in `index/works.yml` in CSL YAML format. Using a citeproc processor these can be converted to a styled bibliography using the command `format-refs`. The output is stored in `index/works.html`
 
 ## Django project
 
-A Django project is included with models into which `index/author-index.yml` can be ingested and served as a dynamic HTML page. Follow the steps below to spin up the project.
+A Django project is included with models into which `index/schelling-index.yml` can be ingested and served as a dynamic HTML page. Follow the steps below to spin up the project.
 
 1. Install requirements:
 

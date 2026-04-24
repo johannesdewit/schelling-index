@@ -20,5 +20,5 @@ class RefType(LabelEnum):
 
 class RelationType(LabelEnum):
     IS_PARENT_OF = "p", "is parent of"
-    IS_AUTHOR_OF = "a", "is author of"
+    IS_schelling_OF = "a", "is schelling of"
     IS_RELATED_TO = "r", "is related to"

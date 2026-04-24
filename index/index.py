@@ -7,16 +7,16 @@ from tqdm import tqdm
 from itertools import combinations
 from pyCTS import CTS_URN
 
-from author_index.utils import match_lemmata, contains_page_range, REF_REGEX
-from author_index.constants import LemmaType, MetadataType, RefType, RelationType
-from author_index.validators import validate_gnd, validate_iso639_3_lang
-from author_index.settings import CITEPROC_ENDPOINT, CITEPROC_STYLE
+from schelling_index.utils import match_lemmata, contains_page_range, REF_REGEX
+from schelling_index.constants import LemmaType, MetadataType, RefType, RelationType
+from schelling_index.validators import validate_gnd, validate_iso639_3_lang
+from schelling_index.settings import CITEPROC_ENDPOINT, CITEPROC_STYLE
 from django.core.exceptions import ValidationError
 
 
 WORKING_DIR = Path("index")
 
-INDEX_FILE = WORKING_DIR / "author-index.yml"
+INDEX_FILE = WORKING_DIR / "schelling-index.yml"
 WORK_REFS_FILE = WORKING_DIR / "works.yml"
 OUTPUT_FILE = WORKING_DIR / "works.html"
 
@@ -178,13 +178,13 @@ def add_rel(first_lemma, second_lemma, rel_type):
     second_lemma_dict = index[second_lemma]
 
     match rel_type:
-        case RelationType.IS_AUTHOR_OF.value:
+        case RelationType.IS_schelling_OF.value:
             if first_lemma_dict.get("type") != LemmaType.PERSON.value:
                 raise click.BadParameter(f"Lemma '{first_lemma}' is not a person")
             if second_lemma_dict.get("type") != LemmaType.WORK.value:
                 raise click.BadParameter(f"Lemma '{second_lemma}' is not a work")
 
-            index[second_lemma]["author"] = first_lemma
+            index[second_lemma]["schelling"] = first_lemma
         case RelationType.IS_PARENT_OF.value:
             if any(
                 lemma_dict.get("parent") == second_lemma
@@ -221,7 +221,7 @@ def find_ref(search_term, max_l_dist=2, num_results=5):
 
 
 def add_metadata(md_type, lemma, lemma_type, md_value=None, overwrite=False):
-    """Add metadata to a lemma of type 'author' or 'work'"""
+    """Add metadata to a lemma of type 'schelling' or 'work'"""
 
     # Validation: metadata type is correct
     try:
@@ -281,7 +281,7 @@ def add_metadata(md_type, lemma, lemma_type, md_value=None, overwrite=False):
                 # Validation: urn is defined well for the type.
                 if cts_urn.work:
                     raise click.BadParameter(
-                        f"'{cts_urn}' contains a work namespace. Only define up to textgroup for authors."
+                        f"'{cts_urn}' contains a work namespace. Only define up to textgroup for schellings."
                     )
             if lemma_type == LemmaType.WORK:
                 # Validation: urn is defined well for the type.

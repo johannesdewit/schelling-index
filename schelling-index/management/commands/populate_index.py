@@ -7,9 +7,9 @@ from pathlib import Path
 from django.core.management.base import BaseCommand
 from django.conf import settings
 
-from author_index.models import Work, Lemma, PageReference
-from author_index.utils import gen_lemma_sort_key
-from author_index.md import convert_md
+from schelling_index.models import Work, Lemma, PageReference
+from schelling_index.utils import gen_lemma_sort_key
+from schelling_index.md import convert_md
 
 
 class Command(BaseCommand):

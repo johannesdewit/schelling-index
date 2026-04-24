@@ -2,8 +2,8 @@ from django.urls import include, path, re_path
 from django.views.generic import RedirectView
 from django.conf import settings
 
-from author_index.utils import REF_REGEX
-from author_index.views import (
+from schelling_index.utils import REF_REGEX
+from schelling_index.views import (
     LemmaDetailView,
     index_view,
     WorkDetailView,

@@ -6,13 +6,13 @@ from markdown.inlinepatterns import InlineProcessor
 from django.urls import reverse
 from django.conf import settings
 
-from author_index.models import Lemma, Work
-from author_index.utils import gen_lemma_sort_key
+from schelling_index.models import Lemma, Work
+from schelling_index.utils import gen_lemma_sort_key
 
 
 def convert_md(content):
     return markdown(
-        content, extensions=["smarty", "footnotes", authorIndexExtension()]
+        content, extensions=["smarty", "footnotes", schellingIndexExtension()]
     )
 
 
@@ -131,7 +131,7 @@ class NonLazyBlockQuoteBlockProcessor(BlockQuoteProcessor):
         self.parser.state.reset()
 
 
-class authorIndexExtension(Extension):
+class schellingIndexExtension(Extension):
     def extendMarkdown(self, md):
         md.inlinePatterns.register(
             LemmaLinkInlineProcessor(RE_LEMMA_LINK, md), "lemma_link", 40

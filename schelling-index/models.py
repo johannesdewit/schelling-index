@@ -8,15 +8,15 @@ from django.core.validators import URLValidator
 from django.utils.safestring import mark_safe
 from django.utils.translation import gettext as _
 
-from author_index.constants import LemmaType, RefType, MetadataType
-from author_index.passage import get_perseus_passage
-from author_index.utils import (
+from schelling_index.constants import LemmaType, RefType, MetadataType
+from schelling_index.passage import get_perseus_passage
+from schelling_index.utils import (
     gen_work_sort_key,
     gen_lemma_sort_key,
     slugify,
     contains_page_range,
 )
-from author_index.validators import validate_gnd, validate_zeno
+from schelling_index.validators import validate_gnd, validate_zeno
 
 
 class Work(models.Model):

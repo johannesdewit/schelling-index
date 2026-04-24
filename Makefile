@@ -1,6 +1,6 @@
 HOST_PORT=5003
-IMAGE_TAG=author-index
-CONTAINER_NAME=authorIndex
+IMAGE_TAG=schelling-index
+CONTAINER_NAME=schellingIndex
 ENV_FILE=.env
 
 build:

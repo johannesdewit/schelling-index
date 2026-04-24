@@ -27,7 +27,7 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
-    "author_index",
+    "schelling_index",
     "django_extensions",
     "markdownify_filter",
     "fullurl",
@@ -53,7 +53,7 @@ if DEBUG:
         "django_browser_reload.middleware.BrowserReloadMiddleware",
     ]
 
-ROOT_URLCONF = "author_index.urls"
+ROOT_URLCONF = "schelling_index.urls"
 
 TEMPLATES = [
     {
@@ -71,7 +71,7 @@ TEMPLATES = [
     },
 ]
 
-WSGI_APPLICATION = "author_index.wsgi.application"
+WSGI_APPLICATION = "schelling_index.wsgi.application"
 
 
 # Database
@@ -142,7 +142,7 @@ CITEPROC_STYLE = "mhra"
 
 INDEX_DIR = BASE_DIR / "index"
 WORK_REFS_FILE = INDEX_DIR / "works.yml"
-INDEX_FILE = INDEX_DIR / "author-index.yml"
+INDEX_FILE = INDEX_DIR / "schelling-index.yml"
 DESCRIPTIONS_DIR = BASE_DIR / "index" / "descriptions"
 
 PAGINATION_WINDOW = 3

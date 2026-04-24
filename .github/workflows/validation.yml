@@ -15,5 +15,5 @@ jobs:
       - name: Validate YAML
         uses: cardinalby/schema-validator-action@v1
         with:
-          file: 'index/author-index.yml'
+          file: 'index/schelling-index.yml'
           schema: 'validation/schema.yml'
